@@ -90,7 +90,13 @@ export function getBot(): Telegraf {
       await pushHistory(chatId, "assistant", answer);
       await ctx.reply(answer);
     } catch (err) {
-      console.error(err);
+      const detail =
+        err && typeof err === "object" && "status" in err
+          ? `status=${(err as { status?: number }).status}`
+          : err instanceof Error
+            ? err.message
+            : String(err);
+      console.error("OpenAI / handler error:", detail, err);
       await ctx.reply("Something went wrong reaching the AI service. Please try again later.");
     }
   });

@@ -37,11 +37,14 @@ export async function POST(req: Request) {
 
 export async function GET() {
   const { chars, loaded } = await import("@/lib/bot").then((m) => m.getKnowledgeStats());
+  const openaiKey = process.env.OPENAI_API_KEY?.trim();
   return Response.json({
     ok: true,
     mode: "webhook",
     knowledgeLoaded: loaded,
     knowledgeChars: chars,
+    openaiKeyConfigured: Boolean(openaiKey),
+    openaiModel: process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini",
     redisConfigured: Boolean(
       (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) ||
         (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN)

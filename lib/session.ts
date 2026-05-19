@@ -41,9 +41,14 @@ export async function getHistory(chatId: number): Promise<ChatMessage[]> {
     warnNoKvOnce();
     return memoryFallback.get(chatId) ?? [];
   }
-  const redis = getRedis()!;
-  const stored = await redis.get<ChatMessage[]>(sessionKey(chatId));
-  return Array.isArray(stored) ? stored : [];
+  try {
+    const redis = getRedis()!;
+    const stored = await redis.get<ChatMessage[]>(sessionKey(chatId));
+    return Array.isArray(stored) ? stored : [];
+  } catch (err) {
+    console.error("Redis getHistory failed, using empty history:", err);
+    return memoryFallback.get(chatId) ?? [];
+  }
 }
 
 export async function pushHistory(
@@ -55,7 +60,12 @@ export async function pushHistory(
   while (list.length > MAX_HISTORY_MESSAGES) list.shift();
 
   if (kvConfigured()) {
-    await getRedis()!.set(sessionKey(chatId), list, { ex: HISTORY_TTL_SECONDS });
+    try {
+      await getRedis()!.set(sessionKey(chatId), list, { ex: HISTORY_TTL_SECONDS });
+    } catch (err) {
+      console.error("Redis pushHistory failed, using in-memory fallback:", err);
+      memoryFallback.set(chatId, list);
+    }
   } else {
     warnNoKvOnce();
     memoryFallback.set(chatId, list);

@@ -29,7 +29,17 @@ const body = {
 };
 if (secret) body.secret_token = secret;
 
-if (setupSecret) {
+/** Register via Telegram API (default). Use SET_WEBHOOK_VIA_VERCEL=1 to call the Vercel route instead. */
+async function registerViaTelegram() {
+  const res = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  return res.json();
+}
+
+if (process.env.SET_WEBHOOK_VIA_VERCEL === "1" && setupSecret) {
   const res = await fetch(`${base.replace(/\/$/, "")}/api/telegram/set-webhook`, {
     method: "POST",
     headers: { Authorization: `Bearer ${setupSecret}` },
@@ -39,12 +49,7 @@ if (setupSecret) {
   process.exit(data.ok ? 0 : 1);
 }
 
-const res = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(body),
-});
-const data = await res.json();
+const data = await registerViaTelegram();
 console.log("Webhook URL:", webhookUrl);
 console.log(JSON.stringify(data, null, 2));
 process.exit(data.ok ? 0 : 1);
