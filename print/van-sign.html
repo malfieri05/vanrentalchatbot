@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CamperVan IQ — Scan for help</title>
+    <style>
+      @page {
+        size: letter;
+        margin: 0.5in;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+          sans-serif;
+        margin: 0;
+        padding: 0.5in;
+        color: #111;
+        background: #fff;
+      }
+      .sheet {
+        max-width: 7.5in;
+        margin: 0 auto;
+        text-align: center;
+      }
+      h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0 0 0.25rem;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        font-size: 1.15rem;
+        color: #333;
+        margin: 0 0 1.25rem;
+      }
+      .qr-wrap {
+        display: inline-block;
+        padding: 0.35in;
+        border: 3px solid #111;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+      }
+      .qr-wrap img {
+        display: block;
+        width: 3.25in;
+        height: 3.25in;
+      }
+      .steps {
+        text-align: left;
+        max-width: 5.5in;
+        margin: 0 auto 1rem;
+        font-size: 1.05rem;
+        line-height: 1.5;
+      }
+      .steps li {
+        margin-bottom: 0.5rem;
+      }
+      .link {
+        font-size: 1rem;
+        word-break: break-all;
+        color: #0b57d0;
+      }
+      .footer {
+        font-size: 0.9rem;
+        color: #555;
+        margin-top: 1rem;
+      }
+      @media print {
+        body {
+          padding: 0;
+        }
+        .no-print {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <h1>Questions about the van?</h1>
+      <p class="subtitle">Scan with your phone camera — free 24/7 assistant</p>
+
+      <div class="qr-wrap">
+        <img src="campervan-help-qr.png" width="1200" height="1200" alt="QR code to open CamperVan IQ on Telegram" />
+      </div>
+
+      <ol class="steps">
+        <li>Open your <strong>Camera</strong> app and point it at the code.</li>
+        <li>Tap the link that appears (opens Telegram).</li>
+        <li>
+          If you don’t have Telegram yet, your phone will prompt you to
+          <strong>install it free</strong> from the App Store or Google Play, then open the chat.
+        </li>
+        <li>Tap <strong>Start</strong> and ask anything — pickup, return, tanks, mileage, trip tips.</li>
+      </ol>
+
+      <p class="link">t.me/CamperVanHelpBot</p>
+      <p class="footer">CamperVan IQ · Campervan rental assistant</p>
+
+      <p class="no-print footer" style="margin-top: 2rem">
+        Print this page (File → Print). For emergencies, call 911. For urgent rental issues, use
+        your booking contact.
+      </p>
+    </div>
+  </body>
+</html>
